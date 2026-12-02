@@ -29,7 +29,7 @@ Web: **https://mathmaze.ebiteknoloji.com** · Gizlilik: **https://mathmaze.ebite
 `matematik,toplama,çıkarma,çocuk,1.sınıf,2.sınıf,ilkokul,sayılar,eğitici,oyun,işlem,zeka`
 
 **App Store tanıtım metni** (≤170):
-`Reklamsız, internetsiz, veri toplamayan bir matematik macerası. Pıtır'la 42 labirentte toplama ve çıkarmayı keşfet!`
+`Reklamsız, internetsiz, veri toplamayan bir matematik macerası. Pıtır'la 43 labirentte toplama ve çıkarmayı keşfet!`
 
 **Açıklama** (App Store ve Play, ≤4000):
 
@@ -40,7 +40,7 @@ NASIL OYNANIR?
 Her kavşakta bir işlem ya da sayı seni bekliyor. İşlemi yap, doğru sonucun yazdığı yolu seç ve Pıtır'ı bitişe ulaştır. Yanlış yola sapınca sorun yok — tekrar dene, öğren, ilerle!
 
 NELER VAR?
-• 6 dünyada 42 bölüm: 10'a kadar sayılardan iki basamaklı toplama ve çıkarmaya
+• 6 dünyada 43 bölüm: 10'a kadar sayılardan iki basamaklı toplama ve çıkarmaya
 • Sayı ikilileri, kendisiyle toplama, verilmeyen sayıyı bulma, üç sayıyı toplama ve daha fazlası
 • Parktan Ay üssüne, deniz dibinden korsan adasına her bölümde yeni bir dünya
 • Kolaydan zora özenle sıralanmış bölümler
@@ -58,7 +58,7 @@ AİLELER İÇİN
 Gizlilik politikası: https://mathmaze.ebiteknoloji.com/privacy.html
 ```
 
-**Sürüm notları (ilk sürüm):** `Matematik Labirenti yayında! 42 bölüm, 6 dünya, bol bol toplama ve çıkarma.`
+**Sürüm notları (ilk sürüm):** `Matematik Labirenti yayında! 43 bölüm, 6 dünya, bol bol toplama ve çıkarma.`
 
 ---
 
@@ -76,7 +76,7 @@ Gizlilik politikası: https://mathmaze.ebiteknoloji.com/privacy.html
 `math,maths,addition,subtraction,kids,first grade,second grade,numbers,learning,maze,puzzle,school`
 
 **App Store promotional text** (≤170):
-`An ad-free, offline maths adventure that collects no data. Explore 42 mazes with Pıtır and learn to add and subtract!`
+`An ad-free, offline maths adventure that collects no data. Explore 43 mazes with Pıtır and learn to add and subtract!`
 
 **Description** (App Store and Play, ≤4000):
 
@@ -87,7 +87,7 @@ HOW TO PLAY
 At every junction a sum or a number is waiting. Work it out, pick the path with the right answer and guide Pıtır to the finish. Took a wrong turn? No problem — try again, learn and keep going!
 
 WHAT'S INSIDE
-• 42 levels across 6 worlds: from numbers up to 10 to adding and taking away two-digit numbers
+• 43 levels across 6 worlds: from numbers up to 10 to adding and taking away two-digit numbers
 • Number pairs, doubles, missing numbers, adding three numbers and more
 • A new world in every level: from the park to a Moon base, from the sea floor to a pirate island
 • Levels carefully ordered from easy to hard
@@ -105,7 +105,7 @@ FOR PARENTS
 Privacy policy: https://mathmaze.ebiteknoloji.com/privacy.html
 ```
 
-**Release notes (first release):** `Math Maze is here! 42 levels, 6 worlds and lots of adding and subtracting.`
+**Release notes (first release):** `Math Maze is here! 43 levels, 6 worlds and lots of adding and subtracting.`
 
 ---
 
@@ -126,7 +126,7 @@ Privacy policy: https://mathmaze.ebiteknoloji.com/privacy.html
 | Devlet uygulaması / finans / sağlık / haber | Hayır |
 | Mağaza ayarları → iletişim | E-posta info@ebiteknoloji.com, web sitesi https://mathmaze.ebiteknoloji.com |
 | Ülkeler | Tümü |
-| Öğretmen Onaylı (Teacher Approved) | Hedef kitle 6-8 olduğu için Google otomatik değerlendirir; ek başvuru gerekmez |
+| Öğretmen Onaylı (Teacher Approved) | Google'ın kendi seçtiği bir programdır; başvuru zorunlu değil, Aileler politikasına uymak ön şarttır |
 
 ### App Store Connect
 
