@@ -11,14 +11,12 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.ebiteknoloji.matematiklabirenti",
-      "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.ebiteknoloji.matematiklabirenti",
-      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#7C5CFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
