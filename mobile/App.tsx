@@ -49,7 +49,7 @@ export default function App() {
       <WebView
         style={styles.web}
         originWhitelist={['*']}
-        source={{ html: gameHtml, baseUrl: 'https://matematik-labirenti.app/' }}
+        source={{ html: gameHtml, baseUrl: 'https://mathmaze.ebiteknoloji.com/' }}
         onMessage={onGameMessage}
         javaScriptEnabled
         domStorageEnabled
