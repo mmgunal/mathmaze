@@ -5,9 +5,9 @@ Bu klasördeki her şey App Store Connect ve Google Play Console'a kopyala-yapı
 | Dosya | Nereye |
 |---|---|
 | `screenshots/<dil>/iphone69/*.png` (1320×2868) | App Store → iPhone 6.9" |
-| `screenshots/<dil>/ipad13/*.png` (2064×2752) | App Store → iPad 13" |
+| `screenshots/<dil>/ipad13/*.png` (2752×2064, yatay) | App Store → iPad 13" |
 | `screenshots/<dil>/play-phone/*.png` (1080×1920) | Play → Telefon ekran görüntüleri |
-| `screenshots/<dil>/play-tablet/*.png` (1600×2560) | Play → 7" ve 10" tablet ekran görüntüleri |
+| `screenshots/<dil>/play-tablet/*.png` (2560×1600, yatay) | Play → 7" ve 10" tablet ekran görüntüleri |
 | `feature-graphic-<dil>.png` (1024×500) | Play → Öne çıkan grafik |
 | `play-icon-512.png` | Play → Uygulama simgesi |
 
@@ -46,6 +46,7 @@ NELER VAR?
 • Kolaydan zora özenle sıralanmış bölümler
 • Her bölümde yıldız topla
 • Yönergeleri sesli dinle: okumayı yeni öğrenen çocuklar da kendi başına oynayabilir
+• Tablet için tasarlandı, telefonda da rahatça oynanır
 • Türkçe ve İngilizce
 
 AİLELER İÇİN
@@ -93,6 +94,7 @@ WHAT'S INSIDE
 • Levels carefully ordered from easy to hard
 • Collect stars in every level
 • Listen to the instructions read aloud, so early readers can play on their own
+• Designed for tablets, plays just as well on phones
 • English and Turkish
 
 FOR PARENTS
