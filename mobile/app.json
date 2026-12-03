@@ -10,13 +10,13 @@
     "backgroundColor": "#7fd3ff",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ebiteknoloji.matematiklabirenti",
+      "bundleIdentifier": "com.ebiteknoloji.mathmaze",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.ebiteknoloji.matematiklabirenti",
+      "package": "com.ebiteknoloji.mathmaze",
       "adaptiveIcon": {
         "backgroundColor": "#7C5CFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
