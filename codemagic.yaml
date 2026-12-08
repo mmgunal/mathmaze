@@ -51,6 +51,9 @@ workflows:
       - name: Generate the native iOS project
         script: npx expo prebuild --platform ios --clean --no-install
 
+      - name: Use onnxruntime-c pod from NuGet (official host is broken)
+        script: bash scripts/ios-local-onnxruntime-pod.sh
+
       - name: Install pods
         script: cd ios && pod install
 
