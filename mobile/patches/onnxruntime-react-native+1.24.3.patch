@@ -75,6 +75,49 @@ index c362e6a..e856465 100644
        nativeInstall(jsContext.get(), jsCallInvokerHolder);
        return true;
      } catch (Exception e) {
+diff --git a/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm b/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
+--- a/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
++++ b/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
+@@ -10,6 +10,14 @@
+ #import <ReactCommon/RCTTurboModule.h>
+ #import <jsi/jsi.h>
+ 
++// React Native 0.88 removed RCTCxxBridge. In the new architecture the module's
++// bridge is an RCTBridgeProxy, which still exposes the JS runtime and the JS
++// call invoker through these two methods.
++@protocol OnnxruntimeBridgeJSIAccess <NSObject>
++- (void*)runtime;
++- (std::shared_ptr<facebook::react::CallInvoker>)jsCallInvoker;
++@end
++
+ @implementation OnnxruntimeModule
+ 
+ @synthesize bridge = _bridge;
+@@ -27,17 +35,19 @@
+  */
+ RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(install) {
+   @try {
+-    RCTCxxBridge* cxxBridge = (RCTCxxBridge*)_bridge;
+-    if (cxxBridge == nil) {
++    id bridge = _bridge;
++    if (bridge == nil || ![bridge respondsToSelector:@selector(runtime)] ||
++        ![bridge respondsToSelector:@selector(jsCallInvoker)]) {
+       return @false;
+     }
++    id<OnnxruntimeBridgeJSIAccess> jsiBridge = (id<OnnxruntimeBridgeJSIAccess>)bridge;
+ 
+-    auto jsiRuntime = (facebook::jsi::Runtime*)cxxBridge.runtime;
+-    if (jsiRuntime == nil) {
++    auto jsiRuntime = (facebook::jsi::Runtime*)[jsiBridge runtime];
++    if (jsiRuntime == nullptr) {
+       return @false;
+     }
+     auto& runtime = *jsiRuntime;
+-    auto jsiInvoker = _bridge.jsCallInvoker;
++    auto jsiInvoker = [jsiBridge jsCallInvoker];
+ 
+     env = onnxruntimejsi::install(runtime, jsiInvoker);
+ 
 diff --git a/node_modules/onnxruntime-react-native/unimodule.json b/node_modules/onnxruntime-react-native/unimodule.json
 deleted file mode 100644
 --- a/node_modules/onnxruntime-react-native/unimodule.json
