@@ -1,0 +1,75 @@
+# iOS build for Math Maze: Path of Numbers (Expo app in mobile/).
+# Android is still built with EAS (see mobile/eas.json).
+#
+# One-time setup in Codemagic:
+#   1. Team settings > Integrations > Developer Portal: an App Store Connect
+#      API key. Put its name in `integrations.app_store_connect` below.
+#   2. Team settings > Code signing identities: an Apple Distribution
+#      certificate, and an App Store provisioning profile for
+#      com.ebiteknoloji.mathmaze ("Fetch profiles" pulls it from Apple).
+#   3. Set APP_STORE_APPLE_ID below to the app's numeric Apple ID
+#      (App Store Connect > the app > App Information > Apple ID).
+
+workflows:
+  ios-release:
+    name: iOS release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    working_directory: mobile
+    integrations:
+      app_store_connect: CHANGE_ME_API_KEY_NAME
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ebiteknoloji.mathmaze
+      vars:
+        APP_STORE_APPLE_ID: "CHANGE_ME"
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "ios-v*"
+    scripts:
+      - name: Install dependencies (applies patches/ via postinstall)
+        script: npm ci
+
+      - name: Set build number to the next TestFlight number
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          NEXT=$((LATEST + 1))
+          echo "Build number: $NEXT"
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            cfg.expo.ios.buildNumber = process.argv[1];
+            fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2) + "\n");
+          ' "$NEXT"
+
+      - name: Generate the native iOS project
+        script: npx expo prebuild --platform ios --clean --no-install
+
+      - name: Install pods
+        script: cd ios && pod install
+
+      - name: Apply signing profiles
+        script: xcode-project use-profiles --project ios/*.xcodeproj
+
+      - name: Build IPA
+        script: |
+          WORKSPACE=$(ls -d ios/*.xcworkspace | head -n 1)
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          echo "Workspace: $WORKSPACE, scheme: $SCHEME"
+          xcode-project build-ipa --workspace "$WORKSPACE" --scheme "$SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

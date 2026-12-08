@@ -65,8 +65,7 @@ Gizlilik politikası: https://mathmaze.ebiteknoloji.com/privacy.html
 
 ## English (en-US)
 
-**App name** (≤30): `Math Maze`
-- If taken on the App Store: `Math Maze: Add & Subtract`
+**App name** (≤30): `Math Maze: Path of Numbers` (26; plain "Math Maze" is taken)
 
 **App Store subtitle** (≤30): `Addition & subtraction, 6-8`
 
