@@ -55,6 +55,13 @@ index 2f814e8..61ad136 100644
               CXX_EXTENSIONS OFF
               POSITION_INDEPENDENT_CODE ON)
  
+@@ -97,3 +97,6 @@ target_link_libraries(
+   ${log-lib} # <-- Logcat logger
+   android # <-- Android JNI core
+ )
++
++# Google Play requires 16 KB page-size support (Android 15+)
++target_link_options(onnxruntimejsi PRIVATE "-Wl,-z,max-page-size=16384")
 diff --git a/node_modules/onnxruntime-react-native/android/src/main/java/ai/onnxruntime/reactnative/OnnxruntimeModule.java b/node_modules/onnxruntime-react-native/android/src/main/java/ai/onnxruntime/reactnative/OnnxruntimeModule.java
 index c362e6a..e856465 100644
 --- a/node_modules/onnxruntime-react-native/android/src/main/java/ai/onnxruntime/reactnative/OnnxruntimeModule.java
