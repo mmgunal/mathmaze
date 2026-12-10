@@ -6,6 +6,7 @@
 import { Asset } from 'expo-asset';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
+import { NativeModules } from 'react-native';
 import meta from '../assets/tts/meta.json';
 import { EMA, RATE, wav, type Ort } from './engine';
 
@@ -17,8 +18,13 @@ let engine: Promise<EMA> | null = null;
 /** Loads the three graphs once; a failed load is retried on the next call. */
 export function loadTurkishVoice() {
   engine ??= (async () => {
-    // Required here, not imported: the package installs its native binding when first loaded, and a
-    // broken binding must fall back to the system voice instead of taking the app down at launch.
+    // Required here, not imported, and only once the native binding is in: the package throws while
+    // loading when the binding is missing, and Metro reports a throw during require as a fatal error
+    // (the app closes) even inside try/catch. Install it ourselves first, so a broken binding only
+    // rejects this promise and the system voice takes over.
+    const installed = () => typeof (globalThis as { OrtApi?: unknown }).OrtApi !== 'undefined';
+    if (!installed()) NativeModules.Onnxruntime?.install?.();
+    if (!installed()) throw new Error('ONNX Runtime binding not installed');
     const ort: Ort = require('onnxruntime-react-native');
     const [text, sound, decoder] = await Asset.loadAsync([
       require('../assets/tts/text.onnx'),

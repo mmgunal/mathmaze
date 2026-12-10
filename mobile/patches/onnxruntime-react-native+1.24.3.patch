@@ -78,10 +78,12 @@ index c362e6a..e856465 100644
 diff --git a/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm b/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
 --- a/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
 +++ b/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm
-@@ -10,6 +10,14 @@
+@@ -9,6 +9,15 @@
+ #import <React/RCTUtils.h>
  #import <ReactCommon/RCTTurboModule.h>
  #import <jsi/jsi.h>
- 
++#import <objc/runtime.h>
++
 +// React Native 0.88 removed RCTCxxBridge. In the new architecture the module's
 +// bridge is an RCTBridgeProxy, which still exposes the JS runtime and the JS
 +// call invoker through these two methods.
@@ -89,19 +91,21 @@ diff --git a/node_modules/onnxruntime-react-native/ios/OnnxruntimeModule.mm b/no
 +- (void*)runtime;
 +- (std::shared_ptr<facebook::react::CallInvoker>)jsCallInvoker;
 +@end
-+
+ 
  @implementation OnnxruntimeModule
  
- @synthesize bridge = _bridge;
-@@ -27,17 +35,19 @@
+@@ -27,17 +36,22 @@
   */
  RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(install) {
    @try {
 -    RCTCxxBridge* cxxBridge = (RCTCxxBridge*)_bridge;
 -    if (cxxBridge == nil) {
 +    id bridge = _bridge;
-+    if (bridge == nil || ![bridge respondsToSelector:@selector(runtime)] ||
-+        ![bridge respondsToSelector:@selector(jsCallInvoker)]) {
++    // RCTBridgeProxy is an NSProxy: -respondsToSelector: is forwarded to its
++    // forwardInvocation:, which only logs and answers NO. Ask the class instead.
++    Class bridgeClass = bridge == nil ? Nil : object_getClass(bridge);
++    if (bridgeClass == Nil || !class_respondsToSelector(bridgeClass, @selector(runtime)) ||
++        !class_respondsToSelector(bridgeClass, @selector(jsCallInvoker))) {
        return @false;
      }
 +    id<OnnxruntimeBridgeJSIAccess> jsiBridge = (id<OnnxruntimeBridgeJSIAccess>)bridge;
